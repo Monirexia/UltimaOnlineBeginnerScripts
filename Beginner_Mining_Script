@@ -1,0 +1,37 @@
+//Mining script for beginners written by Monirexia
+
+
+for 40
+    
+//checks if pickaxe is equipped    
+if not findtype 'pickaxe' righthand 
+    if findtype 'pickaxe' backpack
+        dclicktype 'pickaxe' backpack
+        overhead "Pickaxe equipped!" 1281
+        wait 600
+    else 
+        overhead "You must own a pickaxe. You can buy one from a Mining trainer!" 1281
+        stop
+    endif
+endif
+
+//checks for weight
+if weight >= 400
+    overhead "WEIGHT WARNING: EMPTY BAGS OR SMELT" 1281
+endif
+
+//main loop
+    overhead "Attempting to mine..." 22
+    hotkey 'Use Item in Hand'
+    wait 1500
+ 
+if insysmsg 'You dig some iron ore and put it in your backpack'
+    overhead "Iron Ore Mined!" 1366
+endif
+
+if insysmsg 'You do not see any harvestable resources nearby'
+    overhead "No ore found here, move!" 132
+    stop
+endif
+
+endfor
